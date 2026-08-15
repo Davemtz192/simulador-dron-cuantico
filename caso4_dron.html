@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador - Caso 4 Dron</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #eef2f3; margin-top: 50px; }
+        canvas { background: white; border: 3px solid #333; box-shadow: 0px 0px 10px rgba(0,0,0,0.2); }
+        button { padding: 12px 25px; font-size: 16px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px; margin: 10px; }
+        button:hover { background: #0056b3; }
+        p { font-size: 18px; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+    <h1>Simulador Caso 4: Dron (Interferencia de Ondas)</h1>
+    <canvas id="simCanvas" width="600" height="200"></canvas>
+    <br>
+    <button onclick="iniciarClasico()">Correr Clásico</button>
+    <button onclick="iniciarCuantico()">Correr Cuántico</button>
+    <p id="status">Haz clic en un botón para iniciar la prueba.</p>
+
+    <script>
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function dibujarDron(x, y, color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(x, y, 25, 25);
+            ctx.fillStyle = "white";
+            ctx.font = "12px Arial";
+            ctx.fillText("Dron", x + 2, y + 17);
+        }
+
+        function iniciarClasico() {
+            document.getElementById('status').innerText = "Clásico: Probando ruta... ¡Colisión con el obstáculo!";
+            let x = 10;
+            let anim = setInterval(() => {
+                ctx.clearRect(0, 0, 600, 200);
+                ctx.fillStyle = "red";
+                ctx.fillRect(300, 70, 20, 60);
+                ctx.fillStyle = "black";
+                ctx.fillText("Obstáculo", 280, 55);
+                dibujarDron(x, 85, '#ff4d4d');
+                x += 4;
+                if(x >= 280) { 
+                    clearInterval(anim); 
+                    alert("¡Colisión! El dron clásico chocó.");
+                }
+            }, 30);
+        }
+
+        function iniciarCuantico() {
+            document.getElementById('status').innerText = "Cuántico: Aplicando superposición e interferencia.";
+            ctx.clearRect(0, 0, 600, 200);
+            ctx.beginPath();
+            ctx.strokeStyle = "#007bff";
+            ctx.lineWidth = 2;
+            for(let x=0; x<600; x++) {
+                let y = 100 + 40 * Math.sin(x * 0.05);
+                if(x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.fillStyle = "green";
+            ctx.fillRect(520, 75, 40, 50);
+            ctx.fillStyle = "black";
+            ctx.fillText("Meta", 527, 65);
+            dibujarDron(500, 85, '#28a745');
+            alert("¡Éxito! El dron cuántico llegó directo sin chocar.");
+        }
+    </script>
+</body>
+</html>
